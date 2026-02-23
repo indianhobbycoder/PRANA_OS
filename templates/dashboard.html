@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row g-3 mb-3">
+  <div class="col-md-4">
+    <div class="glass-card p-4 h-100">
+      <h6 class="text-uppercase">Momentum Score</h6>
+      <h1 class="display-4 text-neon">{{ momentum }}</h1>
+      <p class="badge bg-info text-dark">Mode: {{ mode }}</p>
+      <p class="small text-light">{{ alert }}</p>
+    </div>
+  </div>
+  <div class="col-md-8">
+    <div class="glass-card p-4 h-100">
+      <h6>Weekly Trend</h6>
+      <div id="trendChart" style="height:260px;"></div>
+    </div>
+  </div>
+</div>
+
+<div class="row g-3">
+  {% for key, value in scores.items() %}
+  <div class="col-6 col-md-4 col-lg-2">
+    <div class="glass-card p-3 text-center h-100">
+      <div class="small text-uppercase">{{ key }}</div>
+      <div class="fs-4 fw-bold">{{ value }}</div>
+      <div class="progress mt-2 bg-dark">
+        <div class="progress-bar bg-info" role="progressbar" style="width: {{ value }}%"></div>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+
+<script>
+  const trend = {{ trend_json|safe }};
+  Plotly.newPlot('trendChart', [{ x: trend.labels, y: trend.values, type: 'scatter', mode: 'lines+markers', line: {color: '#00d4ff'} }], {
+    paper_bgcolor: 'rgba(0,0,0,0)',
+    plot_bgcolor: 'rgba(0,0,0,0)',
+    font: {color: '#f8f9fa'},
+    margin: {t: 20, b: 30, l: 30, r: 10}
+  }, {displayModeBar: false});
+</script>
+{% endblock %}

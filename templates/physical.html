@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row g-3">
+  <div class="col-lg-5"><div class="glass-card p-4"><h3>Physical Engine</h3><form method="POST">{{ form.hidden_tag() }}
+    <div class="mb-2">{{ form.weight.label(class='form-label') }}{{ form.weight(class='form-control') }}</div>
+    <div class="mb-2">{{ form.glucose.label(class='form-label') }}{{ form.glucose(class='form-control') }}</div>
+    <div class="mb-2">{{ form.calories.label(class='form-label') }}{{ form.calories(class='form-control') }}</div>
+    <div class="mb-2">{{ form.steps.label(class='form-label') }}{{ form.steps(class='form-control') }}</div>
+    <div class="form-check">{{ form.workout_completed(class='form-check-input') }} {{ form.workout_completed.label(class='form-check-label') }}</div>
+    <div class="form-check mb-3">{{ form.medication_taken(class='form-check-input') }} {{ form.medication_taken.label(class='form-check-label') }}</div>
+    {{ form.submit(class='btn btn-neon w-100') }}</form></div></div>
+  <div class="col-lg-7"><div class="glass-card p-4"><h5>Recent Logs</h5><ul class="list-group list-group-flush">{% for log in logs %}<li class="list-group-item bg-transparent text-light">{{ log.created_at.strftime('%d %b %H:%M') }} • {{ log.weight }} kg • {{ log.glucose }} mg/dL • {{ log.steps }} steps</li>{% else %}<li class="list-group-item bg-transparent text-light">No logs yet.</li>{% endfor %}</ul></div></div>
+</div>
+{% endblock %}

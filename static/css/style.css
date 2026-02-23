@@ -1,0 +1,48 @@
+body {
+  background: #0f0f0f;
+  color: #f8f9fa;
+  font-family: 'Inter', 'Segoe UI', sans-serif;
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  backdrop-filter: blur(10px);
+}
+
+.glass-nav {
+  background: rgba(15, 15, 15, 0.85);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.text-neon {
+  color: #00d4ff !important;
+}
+
+.btn-neon {
+  background: #00d4ff;
+  color: #0f0f0f;
+  border: 0;
+  font-weight: 700;
+}
+
+.btn-neon:hover {
+  background: #00ff9c;
+  color: #0f0f0f;
+}
+
+.form-control,
+.form-select {
+  background-color: rgba(255, 255, 255, 0.04);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.form-control:focus,
+.form-select:focus {
+  background-color: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  border-color: #00d4ff;
+  box-shadow: 0 0 0 0.2rem rgba(0, 212, 255, 0.2);
+}
