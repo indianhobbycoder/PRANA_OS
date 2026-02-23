@@ -1,0 +1,8 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row g-3"><div class="col-lg-5"><div class="glass-card p-4"><h3>Authority Engine</h3><form method="POST">{{ form.hidden_tag() }}
+<div class="mb-2">{{ form.learning_hours.label(class='form-label') }}{{ form.learning_hours(class='form-control') }}</div>
+<div class="form-check mb-3">{{ form.content_posted(class='form-check-input') }} {{ form.content_posted.label(class='form-check-label') }}</div>
+{{ form.submit(class='btn btn-neon w-100') }}</form></div></div>
+<div class="col-lg-7"><div class="glass-card p-4"><h5>Recent Logs</h5><ul class="list-group list-group-flush">{% for log in logs %}<li class="list-group-item bg-transparent text-light">{{ log.created_at.strftime('%d %b') }} • {{ log.learning_hours }}h • Content: {{ 'Yes' if log.content_posted else 'No' }}</li>{% else %}<li class="list-group-item bg-transparent text-light">No logs yet.</li>{% endfor %}</ul></div></div></div>
+{% endblock %}

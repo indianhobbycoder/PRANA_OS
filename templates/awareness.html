@@ -1,0 +1,8 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row g-3"><div class="col-lg-5"><div class="glass-card p-4"><h3>Awareness Engine</h3><form method="POST">{{ form.hidden_tag() }}
+<div class="mb-2">{{ form.journal_text.label(class='form-label') }}{{ form.journal_text(class='form-control', rows='4') }}</div>
+<div class="mb-3">{{ form.reflection_score.label(class='form-label') }}{{ form.reflection_score(class='form-control') }}</div>
+{{ form.submit(class='btn btn-neon w-100') }}</form></div></div>
+<div class="col-lg-7"><div class="glass-card p-4"><h5>Recent Logs</h5><ul class="list-group list-group-flush">{% for log in logs %}<li class="list-group-item bg-transparent text-light">{{ log.created_at.strftime('%d %b') }} • Score {{ log.reflection_score }} • {{ log.journal_text[:80] }}...</li>{% else %}<li class="list-group-item bg-transparent text-light">No logs yet.</li>{% endfor %}</ul></div></div></div>
+{% endblock %}

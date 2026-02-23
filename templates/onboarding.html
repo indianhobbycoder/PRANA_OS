@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="glass-card p-4">
+  <h2 class="mb-3">First-Time Setup</h2>
+  <form method="POST" class="row g-3">
+    {{ form.hidden_tag() }}
+    <div class="col-md-4">{{ form.weight.label(class='form-label') }} {{ form.weight(class='form-control') }}</div>
+    <div class="col-md-4">{{ form.monthly_income.label(class='form-label') }} {{ form.monthly_income(class='form-control') }}</div>
+    <div class="col-md-4">{{ form.fixed_expenses.label(class='form-label') }} {{ form.fixed_expenses(class='form-control') }}</div>
+    <div class="col-md-4">{{ form.calorie_min.label(class='form-label') }} {{ form.calorie_min(class='form-control') }}</div>
+    <div class="col-md-4">{{ form.calorie_max.label(class='form-label') }} {{ form.calorie_max(class='form-control') }}</div>
+    <div class="col-md-4">{{ form.savings_goal.label(class='form-label') }} {{ form.savings_goal(class='form-control') }}</div>
+    <div class="col-12">{{ form.submit(class='btn btn-neon') }}</div>
+  </form>
+</div>
+{% endblock %}
